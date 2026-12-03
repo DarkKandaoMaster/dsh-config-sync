@@ -31,7 +31,7 @@ CLAUDE.md 新增了 Claude 专有的说法（Claude 的工具名、模型名、`
 ## 怎么同步 skill
 
 - 只同步 `~/.claude/skills` 下的 Junction（即 `D:\Release\DarkKandaoMaster-Skills\<name>\<name>` 里的自写 skill），在 `~/.dsh/skills` 建指向同一目标的 Junction，改仓库两边一起生效。
-- 不同步：`synced\`（Anthropic 云同步的 docx/pdf/pptx/skill-creator 等，依赖 Claude 自己的工具）、`.trash\`、普通目录（如 officecli，它已在 `~/.agents/skills`，DSH 能读到）。
+- 不同步：本技能自己（只在 Claude 侧用）、`synced\`（Anthropic 云同步的 docx/pdf/pptx/skill-creator 等，依赖 Claude 自己的工具）、`.trash\`、普通目录（如 officecli，它已在 `~/.agents/skills`，DSH 能读到）。
 - 用户明确说某个 skill 先不装成全局的（如 image-local-repaint），Claude 侧没登记，脚本自然也不会同步。
 
 ## 步骤

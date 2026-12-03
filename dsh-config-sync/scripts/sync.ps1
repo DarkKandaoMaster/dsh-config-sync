@@ -36,7 +36,7 @@ if ($old -eq $src) {
 # 2. skills：只同步 ~/.claude/skills 下的 Junction
 $dshSkills = Join-Path $dsh 'skills'
 if (-not $Check) { New-Item -ItemType Directory -Force $dshSkills | Out-Null }
-$links = Get-ChildItem (Join-Path $claude 'skills') -Directory | Where-Object { $_.LinkType -eq 'Junction' }
+$links = Get-ChildItem (Join-Path $claude 'skills') -Directory | Where-Object { $_.LinkType -eq 'Junction' -and $_.Name -ne 'dsh-config-sync' }
 foreach ($l in $links) {
     $target = @($l.Target)[0]
     $p = Join-Path $dshSkills $l.Name
